@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { Cards, Faq, PageHero, Section, Stats } from '../components/Blocks';
+import { Cards, Faq, PageHero, Portrait, Section, Stats } from '../components/Blocks';
 import { COURSE, MODULES } from '../content/curso';
 import { NotFound } from './Institucional';
 import { FormularioListaDeEspera } from './ListaDeEspera';
@@ -11,7 +11,18 @@ export function CursoEmBreve() {
   if (slug !== COURSE.slug) return <NotFound />;
   return (
     <>
-      <PageHero eyebrow={`${COURSE.formato} · Próxima turma`} title={COURSE.title} lead={COURSE.subtitle}>
+      <PageHero
+        eyebrow={`${COURSE.formato} · Próxima turma`}
+        title={COURSE.title}
+        lead={COURSE.subtitle}
+        aside={
+          <Portrait
+            foto="chd-curitiba-opera-de-arame.webp"
+            alt="Cesar Hauer Doetzer, de paletó cinza, na passarela da Ópera de Arame, em Curitiba, com o lago, a pedreira e a mata ao fundo"
+            caption="Cesar Hauer Doetzer em Curitiba, na Ópera de Arame"
+          />
+        }
+      >
         <div className="hero__actions">
           <Link to="/lista-de-espera" className="btn btn--accent btn--lg">
             Quero participar da próxima turma

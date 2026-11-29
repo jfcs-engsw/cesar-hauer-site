@@ -59,15 +59,38 @@ export function Section({
   );
 }
 
-export function PageHero({ eyebrow, title, lead, children }: { eyebrow: string; title: ReactNode; lead?: ReactNode; children?: ReactNode }) {
+// aside: conteúdo ao lado do texto (em geral um Portrait), em duas colunas a partir de 900 px, como o hero da Início.
+export function PageHero({
+  eyebrow,
+  title,
+  lead,
+  children,
+  aside,
+}: {
+  eyebrow: string;
+  title: ReactNode;
+  lead?: ReactNode;
+  children?: ReactNode;
+  aside?: ReactNode;
+}) {
+  const texto = (
+    <>
+      <p className="eyebrow">{eyebrow}</p>
+      <h1 className="page-hero__title">{title}</h1>
+      {lead && <p className="page-hero__lead">{lead}</p>}
+      {children}
+    </>
+  );
   return (
-    <section className="page-hero">
-      <div className="container">
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className="page-hero__title">{title}</h1>
-        {lead && <p className="page-hero__lead">{lead}</p>}
-        {children}
-      </div>
+    <section className={`page-hero ${aside ? 'page-hero--aside' : ''}`}>
+      {aside ? (
+        <div className="container page-hero__inner">
+          <div>{texto}</div>
+          {aside}
+        </div>
+      ) : (
+        <div className="container">{texto}</div>
+      )}
     </section>
   );
 }
@@ -147,18 +170,32 @@ export function ContactBand({ title, text, to, label }: { title: string; text: s
   );
 }
 
-// Foto do acervo do CHD (05-Fotos, IMG_2208), recortada em 4:5 e com luz e cor corrigidas, sem alterar o rosto.
-// Alternativas em 02-Insumos Novos Cesar/Candidatas Foto Site; trocar só o arquivo em public/fotos.
-export function Portrait({ caption }: { caption?: string }) {
+// Retrato 4:5 (900 x 1125, webp) em public/fotos. O padrão é a foto de estúdio do acervo do CHD (05-Fotos,
+// IMG_2208), recortada e com luz e cor corrigidas, sem alterar o rosto; é a da Início e da Sobre.
+// As demais páginas passam a foto da seção (Instagram do CHD, 28/11/2026, em baixa resolução até chegarem os
+// originais). Alternativas em 02-Insumos Novos Cesar/Candidatas Foto Site; trocar só o arquivo em public/fotos.
+export function Portrait({
+  caption,
+  foto = 'chd-oficial.webp',
+  alt = 'Cesar Hauer Doetzer',
+  adiada = false,
+}: {
+  caption?: string;
+  foto?: string;
+  alt?: string;
+  adiada?: boolean;
+}) {
   return (
     <figure className="portrait">
       <div className="portrait__frame">
         <img
           className="portrait__photo"
-          src={`${import.meta.env.BASE_URL}fotos/chd-oficial.webp`}
-          alt="Cesar Hauer Doetzer"
+          src={`${import.meta.env.BASE_URL}fotos/${foto}`}
+          alt={alt}
           width={900}
           height={1125}
+          loading={adiada ? 'lazy' : undefined}
+          decoding="async"
         />
       </div>
       {caption && <figcaption>{caption}</figcaption>}

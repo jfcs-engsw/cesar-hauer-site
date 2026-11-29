@@ -417,6 +417,29 @@ a {
   text-align: center;
 }
 
+/* Cabeçalho de página com foto ao lado (Consultoria, Palestras, Formação presencial) */
+.page-hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.page-hero--aside .portrait {
+  width: min(100%, 300px);
+}
+
+@media (min-width: 900px) {
+  .page-hero__inner {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 64px;
+  }
+
+  .page-hero--aside .portrait {
+    width: min(100%, 340px);
+  }
+}
+
 /* Faixa de credenciais */
 .creds {
   border-bottom: 1px solid var(--border);

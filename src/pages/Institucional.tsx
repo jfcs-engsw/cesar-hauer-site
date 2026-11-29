@@ -89,6 +89,30 @@ export function Metodo() {
           ]}
         />
       </Section>
+      {/* Texto reaproveitado da página Sobre (já validado); a foto é a IG-06 do Instagram do CHD, prévia de 28/11/2026. */}
+      <Section tone="muted" eyebrow="Origem" title="Quem criou o método">
+        <div className="split">
+          <div className="prose">
+            <p>
+              Cesar Hauer Doetzer é engenheiro, consultor de valores mobiliários registrado na Comissão de Valores
+              Mobiliários (CVM) e possui as certificações CEA, CFG e CGA da ANBIMA.
+            </p>
+            <p>
+              Atua no mercado financeiro desde 2014, período em que desenvolveu e aperfeiçoou uma metodologia própria de
+              análise e gestão de investimentos, que deu origem ao Método PARSIFAL.
+            </p>
+            <Link to="/sobre" className="btn btn--ghost">
+              Conhecer a trajetória
+            </Link>
+          </div>
+          <Portrait
+            foto="chd-metodo-bayreuth.webp"
+            alt="Cesar Hauer Doetzer, de terno azul-marinho e óculos escuros, no jardim florido diante do Festspielhaus de Bayreuth, na Alemanha, teatro em que Parsifal estreou"
+            caption="Cesar Hauer Doetzer em Bayreuth, Alemanha"
+            adiada
+          />
+        </div>
+      </Section>
       <Section tone="dark" eyebrow="Para quem é" title="Onde o método se aplica">
         <Cards
           cols={3}
@@ -153,7 +177,18 @@ export function Livro() {
 export function Palestras() {
   return (
     <>
-      <PageHero eyebrow="Palestras e eventos" title="Educação financeira que muda decisões" lead="Palestras, workshops e aulas abertas para empresas, eventos e instituições de ensino." />
+      <PageHero
+        eyebrow="Palestras e eventos"
+        title="Educação financeira que muda decisões"
+        lead="Palestras, workshops e aulas abertas para empresas, eventos e instituições de ensino."
+        aside={
+          <Portrait
+            foto="chd-palestra-iep.webp"
+            alt="Cesar Hauer Doetzer, de microfone na mão, apresenta a palestra Introdução ao mercado financeiro no auditório do Instituto de Engenharia do Paraná, com o slide de abertura projetado ao fundo"
+            caption="Palestra no Instituto de Engenharia do Paraná"
+          />
+        }
+      />
       <Section
         eyebrow="Temas"
         title="Palestras em preparação"
