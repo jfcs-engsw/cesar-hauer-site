@@ -112,7 +112,7 @@ export default function Home() {
       </Section>
 
       {canalConfigurado && (
-        <Section eyebrow="Vídeos" title="Comece por aqui" lead="Primeiros passos para investir, em vídeos do canal do YouTube. Assista na ordem.">
+        <Section eyebrow="Vídeos" title="Comece por aqui" lead="Como começar a investir, no canal do YouTube.">
           <PlayerCanal />
           <p>
             <Link to="/videos" className="btn btn--ghost">

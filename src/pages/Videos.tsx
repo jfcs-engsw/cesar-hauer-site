@@ -1,23 +1,22 @@
 import { Link } from 'react-router-dom';
 import { PageHero, Section } from '../components/Blocks';
-import { YOUTUBE, type TemaCanal } from '../content/site';
+import { YOUTUBE, type VideoCanal } from '../content/site';
 
-// Vídeos do canal do CHD no lugar da antiga seção de artigos (pedido do CHD de 25/11/2026). Cada tema é um player
-// com a seleção do doc 33 montada pelos ids dos vídeos (parâmetro "playlist" do player embutido), pelo domínio sem
-// cookies do YouTube: sem script, sem chave e sem depender das playlists do canal. A lista de uploads não é usada
-// porque traz os vídeos [revisar CVM] e os Shorts. Sem canal configurado, a página mostra um aviso.
+// Vídeos do canal do CHD no lugar da antiga seção de artigos (pedido do CHD de 25/11/2026). A página mostra uma
+// amostra do canal (YOUTUBE.videos) num player só, montado pelos ids (parâmetro "playlist" do player embutido), pelo
+// domínio sem cookies do YouTube: sem script e sem chave. Sem canal configurado, a página mostra um aviso.
 
-export const canalConfigurado = Boolean(YOUTUBE.canalUrl) && YOUTUBE.temas.length > 0;
+export const canalConfigurado = Boolean(YOUTUBE.canalUrl) && YOUTUBE.videos.length > 0;
 
-export function PlayerTema({ tema }: { tema: TemaCanal }) {
-  const [primeiro, ...demais] = tema.videos.map((v) => v.id);
+export function Player({ videos, titulo }: { videos: VideoCanal[]; titulo: string }) {
+  const [primeiro, ...demais] = videos.map((v) => v.id);
   // Ids do YouTube só têm letras, dígitos, "-" e "_": a vírgula vai literal, como na documentação do player.
   const query = demais.length ? `rel=0&playlist=${demais.join(',')}` : 'rel=0';
   return (
     <div className="video-frame">
       <iframe
         src={`https://www.youtube-nocookie.com/embed/${primeiro}?${query}`}
-        title={`${tema.titulo}: vídeos de Cesar Hauer Doetzer no YouTube`}
+        title={titulo}
         loading="lazy"
         referrerPolicy="strict-origin-when-cross-origin"
         allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
@@ -27,21 +26,10 @@ export function PlayerTema({ tema }: { tema: TemaCanal }) {
   );
 }
 
-// Player da Início: o primeiro tema ("Comece por aqui").
+// Player da Início: só o primeiro vídeo da amostra.
 export function PlayerCanal() {
-  return <PlayerTema tema={YOUTUBE.temas[0]} />;
-}
-
-function ListaDoTema({ tema }: { tema: TemaCanal }) {
-  return (
-    <ol className="tema-videos__lista">
-      {tema.videos.map((v) => (
-        <li key={v.id}>
-          {v.titulo} <span className="tema-videos__duracao">{v.duracao}</span>
-        </li>
-      ))}
-    </ol>
-  );
+  const [video] = YOUTUBE.videos;
+  return <Player videos={[video]} titulo={`${video.titulo}: vídeo de Cesar Hauer Doetzer no YouTube`} />;
 }
 
 export default function Videos() {
@@ -62,46 +50,32 @@ export default function Videos() {
     );
   }
 
-  const [destaque, ...temas] = YOUTUBE.temas;
   return (
     <>
       <PageHero
         eyebrow="Vídeos"
         title="Educação financeira em vídeo"
-        lead="Fundamentos, carteira e comportamento do investidor, no canal do YouTube. Escolha um tema e assista na ordem."
+        lead="Fundamentos, carteira e comportamento do investidor, no canal do YouTube."
       />
-      <Section eyebrow="Para começar" title={destaque.titulo} lead={destaque.descricao}>
-        <div className="videos">
-          <PlayerTema tema={destaque} />
-          <ListaDoTema tema={destaque} />
-        </div>
-      </Section>
-      <Section tone="muted" eyebrow="Por tema" title="Aprofunde no seu ritmo">
-        <div className="tema-videos">
-          {temas.map((tema) => (
-            <article key={tema.titulo} className="tema-videos__item">
-              <h3 className="tema-videos__titulo">{tema.titulo}</h3>
-              <p className="tema-videos__descricao">{tema.descricao}</p>
-              <PlayerTema tema={tema} />
-              <ListaDoTema tema={tema} />
-            </article>
-          ))}
-        </div>
-      </Section>
       <Section>
         <div className="videos">
+          <Player videos={YOUTUBE.videos} titulo="Vídeos de Cesar Hauer Doetzer no YouTube" />
+          <ol className="videos__lista">
+            {YOUTUBE.videos.map((v) => (
+              <li key={v.id}>
+                {v.titulo} <span className="videos__duracao">{v.duracao}</span>
+              </li>
+            ))}
+          </ol>
           <p>
             <a className="btn btn--primary" href={YOUTUBE.canalUrl} target="_blank" rel="noopener noreferrer">
-              Ver o canal no YouTube
+              Ver todos no canal
             </a>{' '}
             <Link to="/lista-de-espera" className="btn btn--ghost">
-              Entrar na lista de espera
+              Entrar na lista de espera do curso
             </Link>
           </p>
-          <p className="disclaimer">
-            Conteúdo educacional. Não constitui recomendação de investimento. Os dados de cada vídeo valem para a data em
-            que ele foi gravado.
-          </p>
+          <p className="disclaimer">Conteúdo educacional. Não constitui recomendação de investimento.</p>
         </div>
       </Section>
     </>
