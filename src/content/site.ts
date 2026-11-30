@@ -31,12 +31,24 @@ export const CONTATO = {
   // E-mail público de contato, a confirmar com o Cesar. Vazio: a página não mostra endereço.
   email: '',
   linkedin: '',
-  instagram: '',
+  // Confirmado pelo Cesar na visita de 30/11/2026.
+  instagram: 'https://www.instagram.com/cesar.hauer_investimentos/',
 };
 
+export type VideoCanal = { id: string; titulo: string; duracao: string };
+
 export const YOUTUBE = {
-  // Canal do CHD (pedido de 25/11/2026: vídeos no lugar dos artigos). Com os dois vazios, o menu não mostra
-  // "Vídeos" e a página avisa "em breve". canalId é o id "UC..." do canal; canalUrl, o endereço público.
-  canalUrl: '',
-  canalId: '',
+  // Canal do CHD @cesarhauerdoetzer (pedido de 25/11/2026: vídeos no lugar dos artigos; acesso de Gerente da FESB
+  // desde 28/11/2026). Sem canalUrl ou sem vídeos, o menu não mostra "Vídeos" e a página avisa "em breve".
+  canalUrl: 'https://www.youtube.com/@cesarhauerdoetzer',
+  canalId: 'UCQjqZ2QYAXbaP0IIcW33g5Q',
+  // Amostra do canal aprovada pelo Julio e pelo CHD em 30/11/2026, nesta ordem; o resto fica no botão do canal.
+  // O primeiro vídeo é também o player da Início.
+  videos: [
+    { id: '04zrTS4v5eY', titulo: 'Como começar a investir?', duracao: '9:48' },
+    { id: 'GPamV6GjYEQ', titulo: 'Como funciona a Renda Fixa', duracao: '7:14' },
+    { id: 'HiS7G4yicl4', titulo: 'Como funciona a Renda Variável', duracao: '3:43' },
+    { id: '7CiRLtvOA1s', titulo: 'Qual é a sua desculpa?', duracao: '5:43' },
+    { id: 'iqs-gyxbyDc', titulo: 'O Investidor Inteligente, de Benjamin Graham', duracao: '16:17' },
+  ] as VideoCanal[],
 };

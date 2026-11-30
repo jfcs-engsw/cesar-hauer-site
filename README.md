@@ -9,6 +9,7 @@ Endereço definitivo: `https://cesarhauer.com.br` (domínio do Cesar, no Registr
 | Área | Estado |
 |---|---|
 | Início, Sobre, Método PARSIFAL, Palestras, Artigos, Contato | Publicado. Textos de bio e método a validar com o Cesar; canais de contato entram em `src/content/site.ts` (`CONTATO`) |
+| Vídeos (`/#/videos`) e player na Início | Amostra de 5 vídeos do canal @cesarhauerdoetzer num player só, aprovada pelo Julio e pelo CHD em 30/11/2026 (`YOUTUBE.videos` em `src/content/site.ts`), com os botões para o canal e para a lista de espera; a Início mostra o primeiro. Player sem cookies do YouTube, sem chave de API |
 | Livro (`/#/livro`) | Publicado. O botão de compra aparece quando `LIVRO.linkEditora` (`src/content/site.ts`) for preenchido; até lá, aviso "link de compra em breve" |
 | Cursos e página do curso Formação de Investidores (`/#/cursos/formacao-de-investidores`) | "Em breve": programa real (59 aulas em 13 módulos) e lista de espera, sem preço nem matrícula |
 | Lista de espera (`/#/lista-de-espera`) | Formulário hospedado da Brevo embutido (`LISTA_ESPERA.formUrl`); confirmação em duas etapas e consentimento LGPD na Brevo. Roteiro em `docs/deploy/lista-de-espera-brevo.md` |

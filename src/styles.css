@@ -1558,3 +1558,20 @@ a {
   height: 100%;
   border: 0;
 }
+
+/* Lista da amostra de vídeos (página Vídeos) */
+.videos__lista {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--text-2);
+}
+
+.videos__lista li + li {
+  margin-top: 4px;
+}
+
+.videos__duracao {
+  color: var(--gold-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
