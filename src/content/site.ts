@@ -31,7 +31,8 @@ export const CONTATO = {
   // E-mail público de contato, a confirmar com o Cesar. Vazio: a página não mostra endereço.
   email: '',
   linkedin: '',
-  instagram: '',
+  // Confirmado pelo Cesar na visita de 30/11/2026.
+  instagram: 'https://www.instagram.com/cesar.hauer_investimentos/',
 };
 
 export type VideoCanal = { id: string; titulo: string; duracao: string };
