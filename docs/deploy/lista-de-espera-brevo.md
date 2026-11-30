@@ -17,6 +17,19 @@ Conta: a da frente Win the AI Shift (`julio@wintheaishift.com`). O remetente do 
 5. **Publicar** e, em Compartilhar, copiar o **link do formulário** (hospedado, formato `https://xxxxxxxx.sibforms.com/serve/...`). Não copiar o código HTML nem o "embed rápido": o site usa só o link.
 6. Colar o link em `LISTA_ESPERA.formUrl` (`src/content/site.ts`), ajustar `formAltura` se o formulário ficar cortado no quadro, abrir PR e publicar. Enquanto `formUrl` estiver vazio, o site mostra um aviso, nunca um formulário morto.
 
+## Campo de interesse (A071.6 do plano DNN2-PT-01, Julio, cerca de 10 minutos, uma vez)
+
+Por que no painel: o formulário é o hospedado da Brevo, e a API da Brevo não edita formulários nem cria segmentos (só os lê). O atributo poderia nascer por API, mas a chave `chd-plataforma-api` da VPS tem só o escopo de e-mails transacionais; ampliar a chave para um passo único não compensa. O site não muda: o quadro embutido mostra o campo novo sozinho.
+
+1. **Atributo:** Contatos, Configurações, Atributos de contato, Adicionar: nome `INTERESSE`, tipo **Múltipla escolha**, opções (nesta grafia): `Curso online`, `Turma presencial em Curitiba`, `Curso básico`, `Palestras`, `Materiais gratuitos`.
+2. **Formulário** `CHD: lista de espera do curso`: arrastar o bloco **Múltipla escolha** para depois do Nome, ligado a `INTERESSE`; rótulo `Tenho interesse em`; opcional (quem não marca recebe tudo).
+3. **Consentimento:** trocar o texto da caixa por: `Concordo em receber e-mails sobre os cursos, as turmas, as palestras e os materiais de Cesar Hauer Doetzer, conforme os interesses que marquei, e li a política de privacidade (https://cesarhauer.com.br/#/privacidade). Posso cancelar a qualquer momento pelo link presente em cada mensagem.`
+4. **Salvar e publicar.** O endereço do formulário continua o mesmo; nada a mudar em `LISTA_ESPERA.formUrl`. Se o quadro do site cortar o formulário, aumentar `formAltura` (`src/content/site.ts`) por PR.
+
+**Segmentos:** criar quando for usar, na primeira campanha por interesse: Contatos, Segmentos, Criar, condição "lista é `Tríade do Capital: lista de espera`" e "`INTERESSE` contém `<opção>`". Contato sem interesse marcado (inclusive os inscritos antes do campo) recebe as campanhas gerais.
+
+**Caminho por API, se a origem da visita for gravada (A013):** formulário próprio no site, que posta na `chd-plataforma-api`, que chama `POST /v3/contacts/doubleOptinConfirmation` com `INTERESSE` e a origem (UTM). Exige uma chave com escopo de contatos, um modelo de e-mail de confirmação e o registro do consentimento na API. Fica para decisão junto com a A013.
+
 ## Depois (dezembro)
 
 - Remetente do CHD (domínio autenticado) e e-mail de confirmação com a marca CHD.
