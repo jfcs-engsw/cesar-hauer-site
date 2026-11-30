@@ -1558,3 +1558,50 @@ a {
   height: 100%;
   border: 0;
 }
+
+/* Vídeos por tema (página Vídeos): um player por tema, duas colunas a partir de 900 px */
+.tema-videos {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 900px) {
+  .tema-videos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.tema-videos__item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tema-videos__titulo {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+
+.tema-videos__descricao {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.tema-videos__lista {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+
+.tema-videos__lista li + li {
+  margin-top: 4px;
+}
+
+.tema-videos__duracao {
+  color: var(--gold-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
