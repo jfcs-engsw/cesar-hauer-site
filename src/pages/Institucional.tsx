@@ -213,7 +213,7 @@ export function Palestras() {
       <Section tone="muted" eyebrow="Como contratar" title="Do pedido ao evento">
         <Steps
           items={[
-            ['Pedido', 'Conte o público, a data e o formato pelo formulário de contato.'],
+            ['Pedido', 'Conte o público, a data e o formato pelos canais da página de contato.'],
             ['Proposta', 'Você recebe a proposta com tema, duração e investimento.'],
             ['Preparação', 'Alinhamento do conteúdo com o seu público.'],
             ['Evento', 'Palestra presencial ou online, com material de apoio.'],

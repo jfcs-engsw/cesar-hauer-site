@@ -10,8 +10,18 @@ export const LIVRO = {
   titulo: 'Educação Financeira: A Tríade do Capital',
   editora: 'Editora CRV',
   primeiraEdicao: 2019,
-  // Lançamento da edição revisada: evento de 30/11/2026.
+  // Lançamento da 2ª edição: evento de 30/11/2026 no Instituto de Engenharia do Paraná.
   lancamento: '30 de novembro de 2026',
+  localLancamento: 'Instituto de Engenharia do Paraná',
+  // Notícia do lançamento publicada pelo IEP em 02/12/2026, enviada pelo Cesar em 03/12/2026 (issue #32).
+  noticiaLancamento: 'https://iep.org.br/engenheiro-cesar-hauer-doetzer-lanca-livro-educacao-financeira-a-triade-do-capital-no-iep/',
+  // Fotos do evento (originais do Drive do CHD, 03/12/2026), sem rosto identificável de terceiros.
+  fotosLancamento: [
+    { arquivo: 'lancamento-iep-palco.webp', alt: 'Cesar Hauer Doetzer apresenta A Tríade do Capital no palco do Instituto de Engenharia do Paraná' },
+    { arquivo: 'lancamento-iep-auditorio.webp', alt: 'Auditório do IEP cheio durante a palestra de lançamento, visto do fundo da sala' },
+    { arquivo: 'lancamento-iep-livros.webp', alt: 'Exemplares da 2ª edição de Educação Financeira: A Tríade do Capital na mesa do evento' },
+    { arquivo: 'lancamento-iep-autografos.webp', alt: 'Cesar Hauer Doetzer autografa exemplares do livro após a palestra' },
+  ],
   // Link de compra na loja da editora, enviado pelo Cesar em 25/11/2026.
   linkEditora: 'https://loja.editoracrv.com.br/produtos/42421/',
   // Capa enviada pelo Cesar em 25/11/2026 (public/livro).
@@ -22,14 +32,17 @@ export const LISTA_ESPERA = {
   // Formulário hospedado da Brevo (lista "Tríade do Capital: lista de espera"), publicado em 22/11/2026.
   // Endereço público do formulário, sem chave (docs/deploy/lista-de-espera-brevo.md).
   // Confirmação em duas etapas pendente de verificar o telefone na conta da Brevo; até lá, sem e-mail de confirmação.
+  // Ligar só depois de conferir com uma inscrição de teste que o e-mail de confirmação chega (issue #34).
+  duplaConfirmacao: false,
   formUrl: 'https://2d04463e.sibforms.com/serve/MUIFAA0nFgBRVlkDCK0Ijbyd6dZjljAQ67br-CZSH3sMGXDjB5pIjZsJYa4RXV2TyCQ4pDbZHbXs_Pxm2Y0iAVpPCAPevJPf4_ORVzRYjPXWq-zTDMfIkjxlxndOSSOkgIzCAsCHhbHzIojjRTSPqxKN2Wm7jPnH65dLxgrWWoEmyX9IFvBV2Mzqro_2ch7Q2VOhV9Xcedt4lsrqQw==',
   // Altura do quadro embutido. Ajustar depois de ver o formulário publicado.
   formAltura: 620,
 };
 
 export const CONTATO = {
-  // E-mail público de contato, a confirmar com o Cesar. Vazio: a página não mostra endereço.
-  email: '',
+  // E-mail público de contato: apelido contato@ da caixa do CHD na Hostinger (28/11/2026), monitorada.
+  // A confirmar com o Cesar (issue #34). Vazio: a página não mostra endereço.
+  email: 'contato@cesarhauer.com.br',
   linkedin: '',
   // Confirmado pelo Cesar na visita de 30/11/2026.
   instagram: 'https://www.instagram.com/cesar.hauer_investimentos/',

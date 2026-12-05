@@ -1023,6 +1023,39 @@ a {
   margin-top: 24px;
 }
 
+.book-teaser__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+}
+
+/* Faixa de fotos do lançamento no IEP (Início): 2 colunas no celular, 4 a partir de 900 px */
+.galeria {
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.galeria img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+@media (min-width: 900px) {
+  .galeria {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
 /* Formulários */
 .form {
   display: flex;
