@@ -57,7 +57,7 @@ export default function ListaDeEspera() {
             <ul>
               <li>As datas das turmas e das palestras antes da divulgação geral.</li>
               <li>As condições de lançamento, reservadas a quem está na lista.</li>
-              <li>Conteúdo de preparação sobre o Método PARSIFAL.</li>
+              <li>Conteúdo de preparação sobre os três pilares do livro: mercado, disciplina e matemática.</li>
             </ul>
             <p className="disclaimer">
               Conteúdo educacional. Não constitui recomendação de investimento. Você pode sair da lista a qualquer
