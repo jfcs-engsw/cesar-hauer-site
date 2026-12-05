@@ -22,14 +22,17 @@ export const LISTA_ESPERA = {
   // Formulário hospedado da Brevo (lista "Tríade do Capital: lista de espera"), publicado em 22/11/2026.
   // Endereço público do formulário, sem chave (docs/deploy/lista-de-espera-brevo.md).
   // Confirmação em duas etapas pendente de verificar o telefone na conta da Brevo; até lá, sem e-mail de confirmação.
+  // Ligar só depois de conferir com uma inscrição de teste que o e-mail de confirmação chega (issue #34).
+  duplaConfirmacao: false,
   formUrl: 'https://2d04463e.sibforms.com/serve/MUIFAA0nFgBRVlkDCK0Ijbyd6dZjljAQ67br-CZSH3sMGXDjB5pIjZsJYa4RXV2TyCQ4pDbZHbXs_Pxm2Y0iAVpPCAPevJPf4_ORVzRYjPXWq-zTDMfIkjxlxndOSSOkgIzCAsCHhbHzIojjRTSPqxKN2Wm7jPnH65dLxgrWWoEmyX9IFvBV2Mzqro_2ch7Q2VOhV9Xcedt4lsrqQw==',
   // Altura do quadro embutido. Ajustar depois de ver o formulário publicado.
   formAltura: 620,
 };
 
 export const CONTATO = {
-  // E-mail público de contato, a confirmar com o Cesar. Vazio: a página não mostra endereço.
-  email: '',
+  // E-mail público de contato: apelido contato@ da caixa do CHD na Hostinger (28/11/2026), monitorada.
+  // A confirmar com o Cesar (issue #34). Vazio: a página não mostra endereço.
+  email: 'contato@cesarhauer.com.br',
   linkedin: '',
   // Confirmado pelo Cesar na visita de 30/11/2026.
   instagram: 'https://www.instagram.com/cesar.hauer_investimentos/',

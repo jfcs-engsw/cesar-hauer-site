@@ -33,8 +33,10 @@ export function FormularioListaDeEspera({ compacto = false }: { compacto?: boole
         <a href={LISTA_ESPERA.formUrl} target="_blank" rel="noopener noreferrer">
           abra-o em uma nova aba
         </a>
-        . Ao se inscrever, você receberá um e-mail para confirmar o cadastro; só depois da confirmação o seu endereço
-        entra na lista. Saiba como tratamos os seus dados na <Link to="/privacidade">política de privacidade</Link>.
+        .{' '}
+        {LISTA_ESPERA.duplaConfirmacao &&
+          'Ao se inscrever, você receberá um e-mail para confirmar o cadastro; só depois da confirmação o seu endereço entra na lista. '}
+        Saiba como tratamos os seus dados na <Link to="/privacidade">política de privacidade</Link>.
       </p>
     </div>
   );
