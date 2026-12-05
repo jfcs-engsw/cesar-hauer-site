@@ -1663,3 +1663,7 @@ a {
   font-size: var(--texto-sm);
   color: var(--chd-cinza-600);
 }
+
+.syllabus--espaco {
+  margin-top: 24px;
+}

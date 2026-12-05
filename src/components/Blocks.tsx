@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { LIVRO, SITE } from '../content/site';
-import { PILARES, type Pilar } from '../content/triade';
+import { PILARES, type Pilar } from '../content/formacaoDeInvestidores';
 
 // Entrada de seção: sobe 16 px uma única vez. Com redução de movimento, nada anima.
 export function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
@@ -218,7 +218,7 @@ export function BookCover() {
   );
 }
 
-// Selo do pilar da tríade do capital (mercado, disciplina, matemática) num módulo do curso Tríade do Capital.
+// Selo do pilar da tríade do capital (mercado, disciplina, matemática) num módulo da Formação de Investidores.
 export function SeloPilar({ pilar }: { pilar: Pilar }) {
   return <span className={`selo-pilar selo-pilar--${pilar}`}>{PILARES[pilar].nome}</span>;
 }

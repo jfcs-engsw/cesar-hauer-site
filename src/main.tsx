@@ -9,21 +9,13 @@ import { Contato, Cursos, Livro, Metodo, NotFound, Palestras, Sobre } from './pa
 import Videos from './pages/Videos';
 import Materiais from './pages/Materiais';
 import { Avisos, Privacidade, Termos } from './pages/Legais';
-import { CursoEmBreve } from './pages/Curso';
-import { CursoTriade } from './pages/CursoTriade';
-import { TRIADE } from './content/triade';
+import { CursoFormacaoDeInvestidores } from './pages/CursoFormacaoDeInvestidores';
 import { Comprar } from './pages/Comprar';
 import ListaDeEspera from './pages/ListaDeEspera';
 import { PortalAula, PortalCurso, PortalHome } from './pages/Portal';
 import { Consultoria } from './pages/Consultoria';
 import PainelRedirect from './pages/PainelRedirect';
 import Configuracoes from './pages/Configuracoes';
-
-// Página de cada curso pelo slug: Tríade do Capital (online) ou Formação de Investidores (presencial).
-function PaginaDoCurso() {
-  const { slug } = useParams();
-  return slug === TRIADE.slug ? <CursoTriade /> : <CursoEmBreve />;
-}
 
 // Endereços antigos /legal/... continuam funcionando (QR codes e links já distribuídos).
 function LegalAntigo() {
@@ -45,7 +37,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="livro" element={<Livro />} />
           <Route path="palestras" element={<Palestras />} />
           <Route path="cursos" element={<Cursos />} />
-          <Route path="cursos/:slug" element={<PaginaDoCurso />} />
+          <Route path="cursos/:slug" element={<CursoFormacaoDeInvestidores />} />
           <Route path="comprar/:produto" element={<Comprar />} />
           <Route path="lista-de-espera" element={<ListaDeEspera />} />
           <Route path="portal" element={<PortalHome />} />

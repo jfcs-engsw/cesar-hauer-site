@@ -1,10 +1,13 @@
-// Tríade do Capital: o curso. Curso online montado do acervo gravado do Cesar (doc 23 do dnn2, v0.2 de 05/12/2026):
-// 12 módulos e 92 aulas, cada módulo com o selo do pilar da tríade que predomina nele. Mesmo catálogo da API
-// (chd-plataforma-api, app/catalogo.py, slug triade-do-capital). Preço e datas da decisão 65 (30/11/2026).
+// Formação de Investidores (decisão 73, 05/12/2026): um curso, um nome, na tela e no código (formacao-de-investidores),
+// com duas modalidades.
+// - Online: trilha montada do acervo gravado do Cesar (doc 23 do dnn2, v0.2 de 05/12/2026), 12 módulos e 92 aulas,
+//   cada módulo com o selo do pilar da tríade do capital (mercado, disciplina e matemática, os pilares do método e do
+//   livro) que predomina nele. Mesmo catálogo da API (chd-plataforma-api, app/catalogo.py). Preço e datas da decisão 65.
+// - Turma presencial em Curitiba: o programa de 13 módulos da turma, com inscrição pela lista de espera.
 
 export type Pilar = 'mercado' | 'disciplina' | 'matematica';
-export type AulaTriade = { codigo: string; titulo: string };
-export type ModuloTriade = { codigo: string; titulo: string; resumo: string; pilar: Pilar; aulas: AulaTriade[] };
+export type Aula = { codigo: string; titulo: string };
+export type Modulo = { codigo: string; titulo: string; resumo: string; pilar: Pilar; aulas: Aula[] };
 
 export const PILARES: Record<Pilar, { nome: string; texto: string }> = {
   disciplina: {
@@ -21,11 +24,11 @@ export const PILARES: Record<Pilar, { nome: string; texto: string }> = {
   },
 };
 
-export const TRIADE = {
-  slug: 'triade-do-capital',
-  titulo: 'Tríade do Capital: o curso',
+export const FORMACAO_DE_INVESTIDORES = {
+  slug: 'formacao-de-investidores',
+  titulo: 'Formação de Investidores',
   subtitulo: 'Do orçamento à sua política de investimento.',
-  formato: 'Curso online',
+  formato: 'Online',
   duracao: 'cerca de 7h30',
   // Preços em reais (decisão 65): cheio; pré-venda só na janela; leitor do livro por cupom, fora da pré-venda.
   precoCheio: 797,
@@ -42,17 +45,23 @@ export const TRIADE = {
   encontros: ['17/02/2027', '24/02/2027'],
   encontrosHora: '20h',
   // Códigos dos produtos na API (CHECKOUT_PRODUTOS).
-  produtoPreVenda: 'triade-pre-venda',
-  produtoCheio: 'triade-cheio',
+  produtoPreVenda: 'formacao-de-investidores-pre-venda',
+  produtoCheio: 'formacao-de-investidores-cheio',
+};
+
+export const PRESENCIAL = {
+  titulo: 'Formação de Investidores: turma presencial em Curitiba',
+  formato: 'Turma presencial em Curitiba',
+  resumo: 'Do sistema financeiro à montagem de carteira, com o rigor de quem faz consultoria todos os dias.',
 };
 
 // Chave da compra: desligada. Ligada, a página leva à compra a partir de 18/01/2027 (o produto do momento vem da API,
 // que também confere a janela); até lá, e com a chave desligada, o botão é o da lista de espera.
-export const VENDA_TRIADE = {
+export const VENDA_FORMACAO_DE_INVESTIDORES = {
   compraLigada: false,
 };
 
-const mod = (codigo: string, titulo: string, resumo: string, pilar: Pilar, aulas: [string, string][]): ModuloTriade => ({
+const mod = (codigo: string, titulo: string, resumo: string, pilar: Pilar, aulas: [string, string][]): Modulo => ({
   codigo,
   titulo,
   resumo,
@@ -60,7 +69,7 @@ const mod = (codigo: string, titulo: string, resumo: string, pilar: Pilar, aulas
   aulas: aulas.map(([c, t]) => ({ codigo: c, titulo: t })),
 });
 
-export const MODULOS_TRIADE: ModuloTriade[] = [
+export const MODULOS: Modulo[] = [
   mod('M0', 'Comece aqui', 'O que é investir, o poder do tempo e o mapa da tríade: mercado, disciplina e matemática.', 'disciplina', [
     ['0.1', 'Boas-vindas e o mapa da tríade'],
     ['0.2', 'O que é investir'],
@@ -179,4 +188,95 @@ export const MODULOS_TRIADE: ModuloTriade[] = [
   ]),
 ];
 
-export const TOTAL_AULAS_TRIADE = MODULOS_TRIADE.reduce((n, m) => n + m.aulas.length, 0);
+export const TOTAL_AULAS = MODULOS.reduce((n, m) => n + m.aulas.length, 0);
+
+// Programa da turma presencial (13 módulos, do acervo da Formação gravada); duração ainda não medida.
+export type ModuloPresencial = { codigo: string; titulo: string; resumo: string; aulas: string[] };
+
+const mp = (codigo: string, titulo: string, resumo: string, aulas: [string, string][]): ModuloPresencial => ({
+  codigo,
+  titulo,
+  resumo,
+  aulas: aulas.map(([, t]) => t),
+});
+
+export const PROGRAMA_PRESENCIAL: ModuloPresencial[] = [
+  mp('M0', 'Introdução', 'Como o curso está organizado e como tirar o máximo dele.', [['m0000', 'Introdução']]),
+  mp('M1', 'Sistema Financeiro Nacional', 'Quem é quem no SFN e como os juros chegam ao seu bolso.', [
+    ['m101', 'O que é o SFN e quais são seus principais participantes'],
+    ['m102', 'Mercado primário, mercado secundário, bancos, Selic, CDI e inflação'],
+  ]),
+  mp('M2', 'Matemática financeira', 'A base que separa o investidor do apostador, com HP12c e exercícios resolvidos.', [
+    ['m201', 'Juros simples e compostos, taxas proporcionais e equivalentes'],
+    ['m202', 'Relação entre capital, juro e tempo'],
+    ['m203', 'Comparação juros simples x compostos'],
+    ['m204', 'Desconto de inflação, soma de taxas, VPL, TIR e séries de pagamentos'],
+    ['m205', 'Cotização de patrimônio'],
+    ['m206', 'HP12c: apresentação'],
+    ['m207', 'Exercícios 1'],
+    ['m208', 'Exercícios 2'],
+    ['m209', 'Exercícios 3'],
+    ['m210', 'Exercícios 4'],
+    ['m211', 'Exercícios 5'],
+    ['m212', 'Exercícios 6'],
+    ['m213', 'Exercícios 7'],
+    ['m214', 'Exercícios 8'],
+  ]),
+  mp('M3', 'Estatística', 'Medidas que descrevem retorno e risco.', [
+    ['m301', 'Medidas de tendência central, dispersão e relação'],
+    ['m302', 'Curva normal: exercício'],
+  ]),
+  mp('M4', 'Contabilidade', 'Ler balanço e DRE para entender a empresa por trás da ação.', [
+    ['m401', 'Balanço patrimonial'],
+    ['m402', 'Esquema de financiamento, DRE e regimes contábeis'],
+    ['m403', 'Peculiaridades de instituições financeiras e notas explicativas'],
+    ['m404', 'Análises contábeis'],
+  ]),
+  mp('M5', 'Mercado financeiro', 'Renda fixa, renda variável, derivativos, fundos e tributação.', [
+    ['m501', 'Introdução'],
+    ['m502', 'FGC e títulos públicos'],
+    ['m503', 'Títulos privados'],
+    ['m504', 'Duration'],
+    ['m505', 'Introdução à renda variável'],
+    ['m506', 'Investimento x especulação'],
+    ['m507', 'Introdução a derivativos: mercado a termo'],
+    ['m508', 'Mercado futuro'],
+    ['m509', 'Swap e opções'],
+    ['m510', 'Fundos de investimento, parte 1'],
+    ['m511', 'Fundos de investimento, parte 2'],
+    ['m512', 'Fundos de investimento, parte 3'],
+    ['m513', 'Ativos inertes e tributação'],
+    ['m514', 'Retornos históricos'],
+  ]),
+  mp('M6', 'Previdência privada', 'Quando a previdência faz sentido e quando não faz.', [['m601', 'Previdência privada']]),
+  mp('M7', 'Gestão de carteiras e risco', 'Beta, Markowitz, fronteira eficiente e as métricas de risco do mercado.', [
+    ['m701', 'Introdução e coeficiente beta'],
+    ['m702', 'Mercado eficiente, modelo de Markowitz e risco de portfólio'],
+    ['m703', 'Fronteira eficiente em Excel'],
+    ['m704', 'CML, CAPM, Sharpe, Treynor e VaR'],
+  ]),
+  mp('M8', 'Finanças comportamentais', 'Os vieses que custam dinheiro e como se proteger deles.', [
+    ['m801', 'Introdução'],
+    ['m802', 'Finanças comportamentais x tradicionais'],
+    ['m803', 'Heurísticas'],
+  ]),
+  mp('M9', 'Seleção de ativos e valuation clássica', 'Como avaliar renda fixa, ações e FII, com dois estudos de caso.', [
+    ['m901', 'Introdução'],
+    ['m902', 'Renda fixa'],
+    ['m903', 'Renda variável: exemplo 1'],
+    ['m904', 'Renda variável: exemplo 2'],
+    ['m905', 'Renda variável: primeiro estudo de caso'],
+    ['m906', 'Renda variável: segundo estudo de caso'],
+    ['m907', 'Renda variável: FII'],
+    ['m908', 'Investimentos alternativos'],
+  ]),
+  mp('M10', 'Investimentos no exterior', 'Diversificação internacional na prática.', [['m1001', 'Investimentos no exterior']]),
+  mp('M11', 'Montagem de carteiras', 'Tudo junto: três carteiras montadas do zero.', [
+    ['m1101', 'Introdução'],
+    ['m1102', 'Exemplo 1'],
+    ['m1103', 'Exemplo 2'],
+    ['m1104', 'Exemplo 3'],
+  ]),
+  mp('M99', 'Encerramento', 'Próximos passos.', [['m9999', 'Encerramento']]),
+];
+

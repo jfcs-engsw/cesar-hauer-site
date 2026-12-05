@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { BookCover, Cards, ContactBand, PageHero, Portrait, Section, Steps } from '../components/Blocks';
-import { COURSE, MODULES } from '../content/curso';
-import { MODULOS_TRIADE, TOTAL_AULAS_TRIADE, TRIADE } from '../content/triade';
+import { FORMACAO_DE_INVESTIDORES as CURSO, MODULOS, PRESENCIAL, TOTAL_AULAS } from '../content/formacaoDeInvestidores';
 import { CONTATO, LIVRO } from '../content/site';
 
 export function Sobre() {
@@ -235,32 +234,19 @@ export function Cursos() {
         lead="Turma presencial em Curitiba, curso online e curso básico, com o mesmo método. Entre na lista de espera e receba as datas primeiro."
       />
       <Section>
-        <div className="cards cards--3">
+        <div className="cards cards--2">
           <article className="card card--feature">
-            <p className="card__tag">{COURSE.formato} · lista de espera aberta</p>
-            <h3 className="card__title">{COURSE.title}</h3>
-            <p className="card__text">{COURSE.subtitle}</p>
-            <p className="card__meta">{MODULES.length} módulos</p>
-            <Link to={`/cursos/${COURSE.slug}`} className="btn btn--accent btn--block">
-              Ver o programa
-            </Link>
-            <Link to="/lista-de-espera" className="btn btn--ghost btn--block">
-              Quero participar da próxima turma
-            </Link>
-          </article>
-          <article className="card">
-            <p className="card__tag">
-              {TRIADE.formato} · pré-venda de {TRIADE.preVendaTexto}
-            </p>
-            <h3 className="card__title">{TRIADE.titulo}</h3>
+            <p className="card__tag">Online e turma presencial em Curitiba</p>
+            <h3 className="card__title">{CURSO.titulo}</h3>
             <p className="card__text">
-              {TRIADE.subtitulo} Curso gravado, no seu ritmo, pela área do aluno, com as aulas do Cesar.
+              {CURSO.subtitulo} Duas modalidades do mesmo curso: online, gravado, no seu ritmo, com pré-venda de{' '}
+              {CURSO.preVendaTexto}; e {PRESENCIAL.titulo.split(': ')[1]}, com inscrição pela lista de espera.
             </p>
             <p className="card__meta">
-              {MODULOS_TRIADE.length} módulos · {TOTAL_AULAS_TRIADE} aulas
+              Online: {MODULOS.length} módulos · {TOTAL_AULAS} aulas · acesso a partir de {CURSO.acessoTexto}
             </p>
-            <Link to={`/cursos/${TRIADE.slug}`} className="btn btn--accent btn--block">
-              Ver o programa e as condições
+            <Link to={`/cursos/${CURSO.slug}`} className="btn btn--accent btn--block">
+              Ver o curso e as condições
             </Link>
             <Link to="/lista-de-espera" className="btn btn--ghost btn--block">
               Entrar na lista de espera
