@@ -41,19 +41,42 @@ export default function Home() {
         </div>
       </section>
 
-      <Section eyebrow="Lançamento" title={LIVRO.titulo} lead={`Edição revisada, lançada em ${LIVRO.lancamento}.`}>
+      <Section
+        eyebrow="Lançamento"
+        title={LIVRO.titulo}
+        lead={`2ª edição, lançada em ${LIVRO.lancamento} no ${LIVRO.localLancamento}.`}
+      >
         <div className="split split--even">
           <div className="book-teaser">
             <p className="prose-lead">
               A base conceitual de todo o trabalho: como renda, poupança e investimento se combinam para formar
               patrimônio, e os fundamentos do Método PARSIFAL.
             </p>
-            <Link to="/livro" className="btn btn--primary">
-              Ver o livro
-            </Link>
+            <div className="book-teaser__acoes">
+              <Link to="/livro" className="btn btn--primary">
+                Ver o livro
+              </Link>
+              <a className="btn btn--ghost" href={LIVRO.noticiaLancamento} target="_blank" rel="noopener noreferrer">
+                Notícia do lançamento no IEP
+              </a>
+            </div>
           </div>
           <BookCover />
         </div>
+        <ul className="galeria" aria-label="Fotos do lançamento no IEP">
+          {LIVRO.fotosLancamento.map((f) => (
+            <li key={f.arquivo}>
+              <img
+                src={`${import.meta.env.BASE_URL}fotos/${f.arquivo}`}
+                alt={f.alt}
+                width={1200}
+                height={800}
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section tone="muted" eyebrow="Como posso ajudar" title="Quatro caminhos, um mesmo método">

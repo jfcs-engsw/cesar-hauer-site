@@ -10,8 +10,18 @@ export const LIVRO = {
   titulo: 'Educação Financeira: A Tríade do Capital',
   editora: 'Editora CRV',
   primeiraEdicao: 2019,
-  // Lançamento da edição revisada: evento de 30/11/2026.
+  // Lançamento da 2ª edição: evento de 30/11/2026 no Instituto de Engenharia do Paraná.
   lancamento: '30 de novembro de 2026',
+  localLancamento: 'Instituto de Engenharia do Paraná',
+  // Notícia do lançamento publicada pelo IEP em 02/12/2026, enviada pelo Cesar em 03/12/2026 (issue #32).
+  noticiaLancamento: 'https://iep.org.br/engenheiro-cesar-hauer-doetzer-lanca-livro-educacao-financeira-a-triade-do-capital-no-iep/',
+  // Fotos do evento (originais do Drive do CHD, 03/12/2026), sem rosto identificável de terceiros.
+  fotosLancamento: [
+    { arquivo: 'lancamento-iep-palco.webp', alt: 'Cesar Hauer Doetzer apresenta A Tríade do Capital no palco do Instituto de Engenharia do Paraná' },
+    { arquivo: 'lancamento-iep-auditorio.webp', alt: 'Auditório do IEP cheio durante a palestra de lançamento, visto do fundo da sala' },
+    { arquivo: 'lancamento-iep-livros.webp', alt: 'Exemplares da 2ª edição de Educação Financeira: A Tríade do Capital na mesa do evento' },
+    { arquivo: 'lancamento-iep-autografos.webp', alt: 'Cesar Hauer Doetzer autografa exemplares do livro após a palestra' },
+  ],
   // Link de compra na loja da editora, enviado pelo Cesar em 25/11/2026.
   linkEditora: 'https://loja.editoracrv.com.br/produtos/42421/',
   // Capa enviada pelo Cesar em 25/11/2026 (public/livro).
