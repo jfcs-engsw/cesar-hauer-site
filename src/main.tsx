@@ -16,6 +16,7 @@ import { PortalAula, PortalCurso, PortalHome } from './pages/Portal';
 import { Consultoria } from './pages/Consultoria';
 import PainelRedirect from './pages/PainelRedirect';
 import Configuracoes from './pages/Configuracoes';
+import { capturarUtm } from './lib/utm';
 
 // Endereços antigos /legal/... continuam funcionando (QR codes e links já distribuídos).
 function LegalAntigo() {
@@ -23,6 +24,9 @@ function LegalAntigo() {
   const destino: Record<string, string> = { avisos: '/avisos', privacidade: '/privacidade', termos: '/termos' };
   return destino[page] ? <Navigate to={destino[page]} replace /> : <NotFound />;
 }
+
+// UTM antes do #: lidas uma vez, na entrada do site, antes de qualquer rota.
+capturarUtm();
 
 // HashRouter: o nginx do container e o GitHub Pages não reescrevem rotas. Rotas limpas ficam para depois.
 createRoot(document.getElementById('root')!).render(

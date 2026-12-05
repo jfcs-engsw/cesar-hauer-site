@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { PageHero, Section } from '../components/Blocks';
 import { api, ApiErro, type ProdutoAVenda } from '../lib/api';
 import { brl } from '../lib/util';
+import { lerUtm } from '../lib/utm';
 
 // Compra pelo checkout do Asaas (A011, issue FSEB-SW/chd-plataforma-api#27). O que está à venda vem da API
 // (CHECKOUT_PRODUTOS); fora disso a página mostra "indisponível". Sem link a partir do site enquanto a oferta não
@@ -45,6 +46,7 @@ export function Comprar() {
         forma,
         aceite,
         cupom,
+        utm: lerUtm(),
       });
       window.location.assign(r.url);
     } catch (err) {

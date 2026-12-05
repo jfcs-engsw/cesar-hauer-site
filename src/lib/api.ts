@@ -1,6 +1,8 @@
 // Cliente da API da área do aluno (chd-plataforma-api). Sessão em cookie HttpOnly: o front nunca vê o token.
 // Base por VITE_API_BASE (padrão /api, mesmo domínio, atrás do Caddy). Nenhum segredo neste código.
 
+import type { Utm } from './utm';
+
 const BASE = (import.meta.env.VITE_API_BASE ?? '/api').replace(/\/$/, '');
 
 export class ApiErro extends Error {
@@ -92,6 +94,7 @@ export type NovoPedido = {
   forma: 'PIX' | 'CREDIT_CARD';
   aceite: boolean;
   cupom?: string;
+  utm?: Utm;
 };
 
 // Entrar com Google: navegação de página inteira (a API redireciona ao Google e volta ao portal com o cookie).
