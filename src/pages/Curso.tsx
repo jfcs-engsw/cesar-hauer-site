@@ -98,7 +98,7 @@ export function CursoEmBreve() {
             ['Preciso saber matemática?', 'Não além do ensino médio. O módulo 2 constrói a base com exercícios resolvidos.'],
             ['Quando é a próxima turma?', 'A data será anunciada primeiro para quem está na lista de espera.'],
             ['O curso recomenda ativos?', 'Não. Os exemplos são didáticos. Recomendação personalizada só na consultoria.'],
-            ['Moro fora de Curitiba. Há opção online?', 'Sim: o curso online está em produção. Entre na lista de espera para ser avisado.'],
+            ['Moro fora de Curitiba. Há opção online?', 'Sim: Tríade do Capital: o curso, gravado, com pré-venda de 18 a 27/01/2027. Veja a página dele em Cursos.'],
           ]}
         />
       </Section>

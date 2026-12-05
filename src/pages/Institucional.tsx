@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { BookCover, Cards, ContactBand, PageHero, Portrait, Section, Steps } from '../components/Blocks';
 import { COURSE, MODULES } from '../content/curso';
+import { MODULOS_TRIADE, TOTAL_AULAS_TRIADE, TRIADE } from '../content/triade';
 import { CONTATO, LIVRO } from '../content/site';
 
 export function Sobre() {
@@ -248,9 +249,19 @@ export function Cursos() {
             </Link>
           </article>
           <article className="card">
-            <p className="card__tag">Em produção · lista de espera aberta</p>
-            <h3 className="card__title">Curso online</h3>
-            <p className="card__text">Curso gravado, no seu ritmo, pela área do aluno, com as aulas mais recentes do Cesar.</p>
+            <p className="card__tag">
+              {TRIADE.formato} · pré-venda de {TRIADE.preVendaTexto}
+            </p>
+            <h3 className="card__title">{TRIADE.titulo}</h3>
+            <p className="card__text">
+              {TRIADE.subtitulo} Curso gravado, no seu ritmo, pela área do aluno, com as aulas do Cesar.
+            </p>
+            <p className="card__meta">
+              {MODULOS_TRIADE.length} módulos · {TOTAL_AULAS_TRIADE} aulas
+            </p>
+            <Link to={`/cursos/${TRIADE.slug}`} className="btn btn--accent btn--block">
+              Ver o programa e as condições
+            </Link>
             <Link to="/lista-de-espera" className="btn btn--ghost btn--block">
               Entrar na lista de espera
             </Link>
