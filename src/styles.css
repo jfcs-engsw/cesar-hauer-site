@@ -1575,3 +1575,91 @@ a {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
+/* Tríade do Capital: selo do pilar, tabela de preços e aviso educacional (tokens da marca CHD) */
+.selo-pilar {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 2px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+
+.selo-pilar--disciplina {
+  background: var(--chd-petroleo-100);
+  color: var(--chd-petroleo-800);
+}
+
+.selo-pilar--mercado {
+  background: var(--chd-dourado-50);
+  border-color: var(--chd-dourado-500);
+  color: var(--chd-dourado-700);
+}
+
+.selo-pilar--matematica {
+  background: var(--chd-branco);
+  border-color: var(--chd-petroleo-500);
+  color: var(--chd-petroleo-700);
+}
+
+.card .selo-pilar {
+  margin-top: 0;
+}
+
+.precos {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.precos__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.precos__item dt {
+  font-size: var(--texto-sm);
+  color: var(--text-2);
+}
+
+.precos__item dd {
+  margin: 0;
+  font-size: var(--texto-lg);
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.precos__item--destaque {
+  background: var(--chd-dourado-50);
+  border-color: var(--chd-dourado-500);
+}
+
+.offer__lista {
+  margin: 4px 0 8px;
+  padding-left: 18px;
+  color: var(--text-2);
+  font-size: var(--texto-sm);
+}
+
+.offer__lista li {
+  padding: 2px 0;
+}
+
+.aviso-educacional {
+  max-width: 900px;
+  margin: 24px 0 0;
+  font-size: var(--texto-sm);
+  color: var(--chd-cinza-600);
+}
