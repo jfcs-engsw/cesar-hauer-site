@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { PageHero, Section } from '../components/Blocks';
 import { api, ApiErro, type ProdutoAVenda } from '../lib/api';
 import { brl } from '../lib/util';
@@ -7,12 +7,14 @@ import { brl } from '../lib/util';
 // Compra pelo checkout do Asaas (A011, issue FSEB-SW/chd-plataforma-api#27). O que está à venda vem da API
 // (CHECKOUT_PRODUTOS); fora disso a página mostra "indisponível". Sem link a partir do site enquanto a oferta não
 // for decidida com o CHD: chega-se pelo endereço /#/comprar/CODIGO. O pagamento (Pix ou cartão) é na fatura do
-// Asaas; a matrícula sai do webhook, e o aluno recebe o e-mail para criar a senha.
+// Asaas; a matrícula sai do webhook, e o aluno recebe o e-mail para criar a senha. Preço com cupom (leitor do livro):
+// /#/comprar/CODIGO?cupom=CUPOM; a API só lista o produto do cupom para quem o informa.
 
 type Forma = 'PIX' | 'CREDIT_CARD';
 
 export function Comprar() {
   const { produto: codigo } = useParams();
+  const cupom = (useSearchParams()[0].get('cupom') ?? '').trim() || undefined;
   const [produto, setProduto] = useState<ProdutoAVenda | null | undefined>(undefined);
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
@@ -24,10 +26,10 @@ export function Comprar() {
 
   useEffect(() => {
     api
-      .produtosAVenda()
+      .produtosAVenda(cupom)
       .then((lista) => setProduto(lista.find((p) => p.codigo === codigo) ?? null))
       .catch(() => setProduto(null));
-  }, [codigo]);
+  }, [codigo, cupom]);
 
   const pagar = async (e: FormEvent) => {
     e.preventDefault();
@@ -42,6 +44,7 @@ export function Comprar() {
         cpf_cnpj: documento,
         forma,
         aceite,
+        cupom,
       });
       window.location.assign(r.url);
     } catch (err) {
