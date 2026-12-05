@@ -9,7 +9,7 @@ import { Contato, Cursos, Livro, Metodo, NotFound, Palestras, Sobre } from './pa
 import Videos from './pages/Videos';
 import Materiais from './pages/Materiais';
 import { Avisos, Privacidade, Termos } from './pages/Legais';
-import { CursoEmBreve } from './pages/Curso';
+import { CursoFormacaoDeInvestidores } from './pages/CursoFormacaoDeInvestidores';
 import { Comprar } from './pages/Comprar';
 import ListaDeEspera from './pages/ListaDeEspera';
 import { PortalAula, PortalCurso, PortalHome } from './pages/Portal';
@@ -37,7 +37,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="livro" element={<Livro />} />
           <Route path="palestras" element={<Palestras />} />
           <Route path="cursos" element={<Cursos />} />
-          <Route path="cursos/:slug" element={<CursoEmBreve />} />
+          <Route path="cursos/:slug" element={<CursoFormacaoDeInvestidores />} />
           <Route path="comprar/:produto" element={<Comprar />} />
           <Route path="lista-de-espera" element={<ListaDeEspera />} />
           <Route path="portal" element={<PortalHome />} />

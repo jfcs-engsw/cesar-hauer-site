@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { BookCover, Cards, ContactBand, Faq, Portrait, Section } from '../components/Blocks';
-import { COURSE, MODULES } from '../content/curso';
+import { FORMACAO_DE_INVESTIDORES as CURSO, MODULOS } from '../content/formacaoDeInvestidores';
 import { PlayerCanal, canalConfigurado } from './Videos';
 import { LIVRO } from '../content/site';
 
@@ -92,28 +92,29 @@ export default function Home() {
       </Section>
 
       <Section
-        eyebrow={`Curso ${COURSE.formato.toLowerCase()}`}
-        title={COURSE.title}
-        lead="Um curso raro no mercado: leva o aluno até as ferramentas profissionais de carteira e valuation, com exercícios e estudos de caso."
+        eyebrow="Curso online e turma presencial em Curitiba"
+        title={CURSO.titulo}
+        lead={`${CURSO.subtitulo} Do controle do orçamento à compreensão de cada produto, organizado pelos três pilares da tríade do capital: mercado, disciplina e matemática.`}
       >
         <div className="split">
           <ul className="module-list">
-            {MODULES.filter((m) => m.code !== 'M99').map((m) => (
-              <li key={m.id}>
-                <span className="module-list__code">{m.code}</span>
-                <span>{m.title}</span>
+            {MODULOS.map((m) => (
+              <li key={m.codigo}>
+                <span className="module-list__code">{m.codigo}</span>
+                <span>{m.titulo}</span>
               </li>
             ))}
           </ul>
           <aside className="offer">
-            <p className="offer__label">Próxima turma em breve</p>
+            <p className="offer__label">Online · pré-venda de {CURSO.preVendaTexto}</p>
             <p className="offer__note">
-              Quem está na lista de espera recebe primeiro a data da turma em Curitiba e o aviso do curso online.
+              Quem está na lista de espera recebe primeiro o aviso da pré-venda do online e a data da próxima turma presencial
+              em Curitiba.
             </p>
             <Link to="/lista-de-espera" className="btn btn--accent btn--block">
               Entrar na lista de espera
             </Link>
-            <Link to={`/cursos/${COURSE.slug}`} className="btn btn--ghost btn--block">
+            <Link to={`/cursos/${CURSO.slug}`} className="btn btn--ghost btn--block">
               Ver o programa completo
             </Link>
           </aside>
@@ -148,7 +149,7 @@ export default function Home() {
       <Section tone="muted" eyebrow="Dúvidas" title="Perguntas frequentes">
         <Faq
           items={[
-            ['Os cursos servem para quem está começando?', 'Sim. O curso básico é para quem quer começar; a Formação parte do sistema financeiro e avança até gestão de carteiras e valuation.'],
+            ['Os cursos servem para quem está começando?', 'Sim. O curso básico é para quem quer começar; a Formação de Investidores online vai do orçamento à sua política de investimento, e a turma presencial avança até gestão de carteiras e valuation.'],
             ['Quando abrem as inscrições?', 'Em breve. As datas são anunciadas primeiro para quem está na lista de espera.'],
             ['A consultoria é individual?', 'Sim. Cada sessão é individual, por videoconferência, após a análise do seu perfil.'],
             ['O conteúdo é recomendação de investimento?', 'Não. Cursos, vídeos e palestras são educacionais. Recomendação personalizada só na consultoria, nos termos da CVM.'],

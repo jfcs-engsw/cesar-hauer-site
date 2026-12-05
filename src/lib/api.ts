@@ -41,6 +41,9 @@ export type CursoResumo = {
   total_aulas: number;
   concluidas: number;
   proxima_aula_id: number | null;
+  // Matrícula paga antes do início da turma: liberado = false e acesso_em = dd/mm/aaaa (API a partir da issue #34).
+  liberado?: boolean;
+  acesso_em?: string | null;
 };
 export type AulaItem = { id: number; codigo: string; titulo: string; titulo_provisorio: boolean; concluida: boolean };
 export type ModuloItem = {
@@ -48,6 +51,7 @@ export type ModuloItem = {
   codigo: string;
   titulo: string;
   resumo: string;
+  pilar?: 'mercado' | 'disciplina' | 'matematica' | null;
   total_aulas: number;
   concluidas: number;
   aulas: AulaItem[];
@@ -87,6 +91,7 @@ export type NovoPedido = {
   cpf_cnpj: string;
   forma: 'PIX' | 'CREDIT_CARD';
   aceite: boolean;
+  cupom?: string;
 };
 
 // Entrar com Google: navegação de página inteira (a API redireciona ao Google e volta ao portal com o cookie).
@@ -94,7 +99,8 @@ export const URL_GOOGLE = `${BASE}/auth/google`;
 
 export const api = {
   estadoAuth: () => req<{ google: boolean }>('/auth/estado'),
-  produtosAVenda: () => req<ProdutoAVenda[]>('/checkout/produtos'),
+  produtosAVenda: (cupom?: string) =>
+    req<ProdutoAVenda[]>(`/checkout/produtos${cupom ? `?cupom=${encodeURIComponent(cupom)}` : ''}`),
   abrirPedido: (p: NovoPedido) => enviar<{ pedido: string; url: string }>('POST', '/checkout', p),
   entrar: (email: string, senha: string) => enviar<Eu>('POST', '/auth/entrar', { email, senha }),
   pedirCodigo: (email: string) => enviar<{ mensagem: string }>('POST', '/auth/codigo', { email }),

@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
+import { SeloPilar } from '../components/Blocks';
 import { api, ApiErro, URL_GOOGLE, type CursoDetalhe, type CursoResumo, type Eu, type Player } from '../lib/api';
 
 // Área do aluno real: login por e-mail e senha ou pelo Google, primeiro acesso e recuperação por código de
@@ -205,6 +206,16 @@ function Entrar({ aoEntrar }: { aoEntrar: () => void }) {
 }
 
 function CursoCard({ c }: { c: CursoResumo }) {
+  if (c.liberado === false)
+    return (
+      <article className="card course-card">
+        <div className="course-card__cover" aria-hidden="true">
+          <span>{c.titulo}</span>
+        </div>
+        <h2 className="card__title">{c.titulo}</h2>
+        <p className="card__text">Matrícula confirmada. O acesso às aulas abre em {c.acesso_em}.</p>
+      </article>
+    );
   return (
     <article className="card course-card">
       <div className="course-card__cover" aria-hidden="true">
@@ -320,7 +331,7 @@ function Bloqueio({ erro }: { erro: ApiErro }) {
             INDISPONIVEL
           ) : (
             <article className="card">
-              <h2 className="card__title">{erro.status === 403 ? 'Curso sem matrícula ativa' : 'Curso não encontrado'}</h2>
+              <h2 className="card__title">{erro.status === 403 ? 'Conteúdo indisponível' : 'Curso não encontrado'}</h2>
               <p className="card__text">{erro.message}</p>
               <Link to="/portal" className="btn btn--ghost btn--block">
                 Voltar à área do aluno
@@ -368,6 +379,7 @@ export function PortalCurso() {
                 <span className="syllabus__title">
                   {m.titulo}
                   <small>{m.resumo}</small>
+                  {m.pilar && <SeloPilar pilar={m.pilar} />}
                 </span>
                 <span className="syllabus__count">
                   {m.concluidas}/{m.total_aulas}
