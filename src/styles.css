@@ -1700,3 +1700,189 @@ a {
 .syllabus--espaco {
   margin-top: 24px;
 }
+
+/* Portal do aluno: materiais, quiz por módulo e projeto final (issue #40). Só tokens da marca CHD. */
+.materiais {
+  max-width: 1100px;
+  margin-top: var(--espaco-7);
+}
+
+.materiais__titulo {
+  margin: 0 0 var(--espaco-2);
+  font-size: var(--texto-2xl);
+}
+
+.materiais__grupo {
+  margin-top: var(--espaco-5);
+}
+
+.materiais__grupo-titulo {
+  margin: 0 0 var(--espaco-3);
+  font-size: var(--texto-sm);
+  font-weight: var(--texto-peso-forte);
+  letter-spacing: var(--texto-espacamento-rotulo);
+  text-transform: uppercase;
+  color: var(--cor-destaque-texto);
+}
+
+.material__titulo {
+  font-size: var(--texto-lg);
+}
+
+.material__arquivos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2);
+  margin-top: auto;
+  padding-top: var(--espaco-2);
+}
+
+.syllabus__extra {
+  font-weight: var(--texto-peso-forte);
+}
+
+.aviso-quiz {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--espaco-3);
+  margin: 0 0 var(--espaco-5);
+  padding: var(--espaco-4) var(--espaco-5);
+  border-left: var(--borda-destaque);
+  background: var(--cor-destaque-suave);
+  border-radius: 0 var(--raio-md) var(--raio-md) 0;
+}
+
+.aviso-quiz p {
+  margin: 0;
+  flex: 1 1 320px;
+}
+
+.projeto-final {
+  margin: 0 0 var(--espaco-5);
+  border-color: var(--cor-destaque);
+}
+
+.projeto-final .form {
+  gap: var(--espaco-3);
+}
+
+.projeto-final__feito {
+  margin: 0;
+  font-weight: var(--texto-peso-forte);
+  color: var(--cor-sucesso);
+}
+
+.quiz {
+  max-width: 820px;
+}
+
+.quiz__lista {
+  display: grid;
+  gap: var(--espaco-4);
+  margin: var(--espaco-5) 0 0;
+  padding-left: var(--espaco-5);
+}
+
+.quiz__questao {
+  padding: var(--espaco-4) var(--espaco-5);
+  background: var(--cor-superficie);
+  border: var(--borda-fina);
+  border-radius: var(--raio-md);
+}
+
+.quiz__questao fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: var(--espaco-2);
+}
+
+.quiz__enunciado {
+  margin: 0 0 var(--espaco-2);
+  padding: 0;
+  font-weight: var(--texto-peso-forte);
+  color: var(--cor-texto);
+}
+
+.quiz__opcao {
+  padding: var(--espaco-2) var(--espaco-3);
+  border-radius: var(--raio-sm);
+  cursor: pointer;
+}
+
+.quiz__opcao:hover {
+  background: var(--cor-superficie-hover);
+}
+
+.quiz__letra {
+  font-weight: var(--texto-peso-forte);
+}
+
+.quiz__alternativas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--espaco-1);
+}
+
+.quiz__alt {
+  padding: var(--espaco-2) var(--espaco-3);
+  border-radius: var(--raio-sm);
+  border: 1px solid transparent;
+  color: var(--cor-texto-apoio);
+}
+
+.quiz__alt--certa {
+  border-color: var(--cor-sucesso);
+  color: var(--cor-texto);
+}
+
+.quiz__alt--errada {
+  border-color: var(--cor-erro);
+  color: var(--cor-texto);
+}
+
+.quiz__marca {
+  font-size: var(--texto-sm);
+  font-weight: var(--texto-peso-forte);
+}
+
+.quiz__alt--certa .quiz__marca {
+  color: var(--cor-sucesso);
+}
+
+.quiz__alt--errada .quiz__marca {
+  color: var(--cor-erro);
+}
+
+.quiz__comentario {
+  margin: var(--espaco-3) 0 0;
+  padding-top: var(--espaco-3);
+  border-top: var(--borda-fina);
+  color: var(--cor-texto-apoio);
+}
+
+.quiz__placar {
+  margin-top: var(--espaco-4);
+  padding: var(--espaco-4) var(--espaco-5);
+  border-left: var(--borda-destaque);
+  background: var(--cor-destaque-suave);
+  border-radius: 0 var(--raio-md) var(--raio-md) 0;
+}
+
+.quiz__placar--ok {
+  border-left-color: var(--cor-sucesso);
+  background: var(--cor-superficie);
+}
+
+.quiz__placar p {
+  margin: 0;
+}
+
+.quiz__form {
+  gap: var(--espaco-5);
+}

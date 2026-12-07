@@ -12,7 +12,7 @@ import { Avisos, Privacidade, Termos } from './pages/Legais';
 import { CursoFormacaoDeInvestidores } from './pages/CursoFormacaoDeInvestidores';
 import { Comprar } from './pages/Comprar';
 import ListaDeEspera from './pages/ListaDeEspera';
-import { PortalAula, PortalCurso, PortalHome } from './pages/Portal';
+import { PortalAula, PortalCurso, PortalHome, PortalQuiz } from './pages/Portal';
 import { Consultoria } from './pages/Consultoria';
 import PainelRedirect from './pages/PainelRedirect';
 import Configuracoes from './pages/Configuracoes';
@@ -48,6 +48,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="portal/configuracoes" element={<Configuracoes />} />
           <Route path="portal/curso/:cursoId" element={<PortalCurso />} />
           <Route path="portal/curso/:cursoId/aula/:aulaId" element={<PortalAula />} />
+          <Route path="portal/curso/:cursoId/quiz/:moduloId" element={<PortalQuiz />} />
           <Route path="consultoria" element={<Consultoria />} />
           <Route path="videos" element={<Videos />} />
           <Route path="materiais" element={<Materiais />} />
