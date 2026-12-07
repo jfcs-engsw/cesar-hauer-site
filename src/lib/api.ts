@@ -46,8 +46,20 @@ export type CursoResumo = {
   // Matrícula paga antes do início da turma: liberado = false e acesso_em = dd/mm/aaaa (API a partir da issue #34).
   liberado?: boolean;
   acesso_em?: string | null;
+  // Progresso em etapas: aulas, quiz de cada módulo e projeto final (API a partir da issue #42).
+  total_itens?: number;
+  itens_concluidos?: number;
 };
-export type AulaItem = { id: number; codigo: string; titulo: string; titulo_provisorio: boolean; concluida: boolean };
+export type AulaItem = {
+  id: number;
+  codigo: string;
+  titulo: string;
+  titulo_provisorio: boolean;
+  concluida: boolean;
+  projeto_final?: boolean;
+};
+export type QuizResumo = { questoes: number; minimo: number; concluido: boolean; melhor: number | null; tentativas: number };
+export type ProjetoFinalResumo = { aula_id: number; concluido: boolean; declarado_em: string | null };
 export type ModuloItem = {
   id: number;
   codigo: string;
@@ -56,9 +68,55 @@ export type ModuloItem = {
   pilar?: 'mercado' | 'disciplina' | 'matematica' | null;
   total_aulas: number;
   concluidas: number;
+  total_itens?: number;
+  itens_concluidos?: number;
+  quiz?: QuizResumo | null;
+  projeto_final?: ProjetoFinalResumo | null;
   aulas: AulaItem[];
 };
-export type CursoDetalhe = CursoResumo & { modulos: ModuloItem[] };
+export type MaterialArquivo = { id: number; formato: 'pdf' | 'docx' | 'xlsx'; bytes: number };
+export type Material = {
+  chave: string;
+  grupo: 'apostila' | 'planilhas' | 'modelos';
+  titulo: string;
+  descricao: string;
+  versao: string;
+  data: string;
+  arquivos: MaterialArquivo[];
+};
+export type CursoDetalhe = CursoResumo & { modulos: ModuloItem[]; materiais?: Material[] };
+
+export type Correcao = { questao_id: number; escolhida: string | null; correta: boolean; gabarito: string; comentario: string };
+export type Quiz = {
+  modulo_id: number;
+  codigo: string;
+  titulo: string;
+  total: number;
+  minimo: number;
+  concluido: boolean;
+  melhor: number | null;
+  tentativas: number;
+  questoes: { id: number; numero: number; enunciado: string; alternativas: { letra: string; texto: string }[] }[];
+  ultima: { acertos: number; total: number; concluido: boolean; feita_em: string | null; correcao: Correcao[] } | null;
+};
+export type ResultadoQuiz = {
+  modulo_id: number;
+  acertos: number;
+  total: number;
+  minimo: number;
+  aprovado: boolean;
+  quiz: QuizResumo;
+  correcao: Correcao[];
+  itens_concluidos: number;
+  total_itens: number;
+};
+export type ResultadoProjetoFinal = {
+  aula_id: number;
+  concluido: boolean;
+  declarado_em: string | null;
+  itens_concluidos: number;
+  total_itens: number;
+};
 export type Player = { aula_id: number; tipo: 'video' | 'iframe'; url: string; expira_em: number | null };
 
 export type Notificacoes = { aviso_aulas_novas: boolean; aviso_novidades: boolean; aviso_ofertas: boolean };
@@ -97,6 +155,9 @@ export type NovoPedido = {
   utm?: Utm;
 };
 
+// Download do material: navegação direta (o cookie de sessão vai junto; a API confere a matrícula).
+export const urlMaterial = (id: number) => `${BASE}/materiais/${id}/arquivo`;
+
 // Entrar com Google: navegação de página inteira (a API redireciona ao Google e volta ao portal com o cookie).
 export const URL_GOOGLE = `${BASE}/auth/google`;
 
@@ -119,6 +180,11 @@ export const api = {
   salvarNotificacoes: (n: Notificacoes) => enviar<Notificacoes>('PUT', '/eu/notificacoes', n),
   salvarFiscal: (f: Fiscal) => enviar<Fiscal>('PUT', '/eu/fiscal', { ...f, email_nf: f.email_nf || null }),
   trocarEmail: (novo_email: string) => enviar<{ mensagem: string }>('POST', '/eu/email', { novo_email }),
+  quiz: (moduloId: number | string) => req<Quiz>(`/modulos/${moduloId}/quiz`),
+  responderQuiz: (moduloId: number | string, respostas: Record<number, string>) =>
+    enviar<ResultadoQuiz>('POST', `/modulos/${moduloId}/quiz`, { respostas }),
+  projetoFinal: (aulaId: number | string) =>
+    enviar<ResultadoProjetoFinal>('POST', `/aulas/${aulaId}/projeto-final`, { conferi: true }),
   concluir: (aulaId: number | string) =>
     req<{ aula_id: number; concluida: boolean; concluidas: number; total_aulas: number }>(
       `/aulas/${aulaId}/concluir`,
