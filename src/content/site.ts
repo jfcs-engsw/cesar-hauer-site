@@ -39,6 +39,24 @@ export const LISTA_ESPERA = {
   formAltura: 620,
 };
 
+// Aula aberta gratuita do curso Formação de Investidores (A089 do plano DNN2-PT-01, decisão 74, 20/12/2026), em
+// /#/aula-aberta. Data e hora só aqui: a data está em decisão (15/01 sexta ou 14/01 quinta); trocar `data` e, com a
+// data decidida, ligar `dataConfirmada` (sai o [RASCUNHO] da data). O identificador do evento (lista ou atributo na
+// Brevo, issue #42) deriva da data, para não haver dois nomes da mesma aula.
+export const AULA_ABERTA = {
+  data: '2027-01-15',
+  hora: '20h',
+  dataConfirmada: false,
+  // Chave do menu: desligada até a aprovação da página; até lá, só o link direto (/#/aula-aberta).
+  noMenu: false,
+  // Chave do envio: desligada até a API ter o POST /api/inscricoes (descrito no PR da issue #42). Desligada, o
+  // formulário aparece, mas o botão fica inativo com o aviso de que as inscrições abrem em breve.
+  inscricaoLigada: false,
+};
+
+export const aulaAbertaId = `aula-aberta-${AULA_ABERTA.data}`;
+export const aulaAbertaQuando = `${AULA_ABERTA.data.slice(8, 10)}/${AULA_ABERTA.data.slice(5, 7)}, ${AULA_ABERTA.hora}`;
+
 export const CONTATO = {
   // E-mail público de contato: apelido contato@ da caixa do CHD na Hostinger (28/11/2026), monitorada.
   // A confirmar com o Cesar (issue #34). Vazio: a página não mostra endereço.

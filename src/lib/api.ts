@@ -155,6 +155,18 @@ export type NovoPedido = {
   utm?: Utm;
 };
 
+// Inscrição em evento gratuito (aula aberta, issue #42). A API grava a prova do consentimento e leva o contato à
+// Brevo; o navegador não vê chave nenhuma.
+export type NovaInscricao = {
+  evento: string;
+  nome: string;
+  email: string;
+  consentimento: boolean;
+  consentimento_texto: string;
+  novidades: boolean;
+  utm?: Utm;
+};
+
 // Download do material: navegação direta (o cookie de sessão vai junto; a API confere a matrícula).
 export const urlMaterial = (id: number) => `${BASE}/materiais/${id}/arquivo`;
 
@@ -166,6 +178,7 @@ export const api = {
   produtosAVenda: (cupom?: string) =>
     req<ProdutoAVenda[]>(`/checkout/produtos${cupom ? `?cupom=${encodeURIComponent(cupom)}` : ''}`),
   abrirPedido: (p: NovoPedido) => enviar<{ pedido: string; url: string }>('POST', '/checkout', p),
+  inscrever: (i: NovaInscricao) => enviar<{ mensagem: string }>('POST', '/inscricoes', i),
   entrar: (email: string, senha: string) => enviar<Eu>('POST', '/auth/entrar', { email, senha }),
   pedirCodigo: (email: string) => enviar<{ mensagem: string }>('POST', '/auth/codigo', { email }),
   confirmarCodigo: (email: string, codigo: string, senha: string) =>
