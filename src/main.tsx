@@ -12,6 +12,7 @@ import { Avisos, Privacidade, Termos } from './pages/Legais';
 import { CursoFormacaoDeInvestidores } from './pages/CursoFormacaoDeInvestidores';
 import { Comprar } from './pages/Comprar';
 import ListaDeEspera from './pages/ListaDeEspera';
+import AulaAberta from './pages/AulaAberta';
 import { PortalAula, PortalCurso, PortalHome, PortalQuiz } from './pages/Portal';
 import { Consultoria } from './pages/Consultoria';
 import PainelRedirect from './pages/PainelRedirect';
@@ -44,6 +45,8 @@ createRoot(document.getElementById('root')!).render(
           <Route path="cursos/:slug" element={<CursoFormacaoDeInvestidores />} />
           <Route path="comprar/:produto" element={<Comprar />} />
           <Route path="lista-de-espera" element={<ListaDeEspera />} />
+          {/* Aula aberta (issue #42): fora do menu até a aprovação (AULA_ABERTA.noMenu), só por link direto. */}
+          <Route path="aula-aberta" element={<AulaAberta />} />
           <Route path="portal" element={<PortalHome />} />
           <Route path="portal/configuracoes" element={<Configuracoes />} />
           <Route path="portal/curso/:cursoId" element={<PortalCurso />} />
