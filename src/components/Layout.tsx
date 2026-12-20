@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { canalConfigurado } from '../pages/Videos';
+import { AULA_ABERTA } from '../content/site';
 
 const NAV = [
   ['/sobre', 'Sobre'],
@@ -10,6 +11,8 @@ const NAV = [
   ['/livro', 'Livro'],
   ['/consultoria', 'Consultoria'],
   ...(canalConfigurado ? [['/videos', 'Vídeos'] as const] : []),
+  // Aula aberta (issue #42): entra no menu só depois da aprovação da página.
+  ...(AULA_ABERTA.noMenu ? [['/aula-aberta', 'Aula aberta'] as const] : []),
 ] as const;
 
 export function Logo() {
