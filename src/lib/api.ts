@@ -155,15 +155,18 @@ export type NovoPedido = {
   utm?: Utm;
 };
 
-// Inscrição em evento gratuito (aula aberta, issue #42). A API grava a prova do consentimento e leva o contato à
-// Brevo; o navegador não vê chave nenhuma.
+// Inscrição em evento gratuito (aula aberta, issue #42; POST /api/inscricoes da chd-plataforma-api, issue #46). A API
+// grava a prova de cada consentimento (texto, versão do aviso, data e hora, hash do IP) e leva o contato à Brevo; o
+// navegador não vê chave nenhuma.
 export type NovaInscricao = {
   evento: string;
   nome: string;
   email: string;
   consentimento: boolean;
   consentimento_texto: string;
+  aviso_versao: string;
   novidades: boolean;
+  novidades_texto?: string;
   utm?: Utm;
 };
 

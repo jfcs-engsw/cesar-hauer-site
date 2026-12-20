@@ -9,10 +9,12 @@ import { AULA_ABERTA, aulaAbertaId, aulaAbertaQuando } from '../content/site';
 // Textos com [RASCUNHO] são provisórios: o texto final vem do roteiro aprovado. A inscrição vai à API, que grava a
 // prova do consentimento e leva o contato à Brevo (AULA_ABERTA.inscricaoLigada); a origem segue pelas UTM da sessão.
 
-// Texto do consentimento enviado junto com a inscrição: a API guarda exatamente o que a pessoa aceitou.
+// Textos dos consentimentos enviados junto com a inscrição: a API guarda exatamente o que a pessoa aceitou, com a
+// versão do aviso. Mudou um texto ou a política de privacidade, sobe a versão.
 const CONSENTIMENTO =
   'Concordo em receber por e-mail o link de acesso e os lembretes desta aula aberta e li a política de privacidade.';
 const NOVIDADES = 'Quero receber também as novidades do curso Formação de Investidores. Posso sair a qualquer momento.';
+const AVISO_VERSAO = 'aula-aberta/1; privacidade de 22/11/2026';
 
 export default function AulaAberta() {
   const quando = `${AULA_ABERTA.dataConfirmada ? '' : '[RASCUNHO] '}${aulaAbertaQuando}`;
@@ -87,10 +89,12 @@ function FormularioAulaAberta() {
         email: email.trim(),
         consentimento,
         consentimento_texto: CONSENTIMENTO,
+        aviso_versao: AVISO_VERSAO,
         novidades,
+        ...(novidades ? { novidades_texto: NOVIDADES } : {}),
         utm: lerUtm(),
       });
-      setFeito(r.mensagem || 'Inscrição recebida. Confira o seu e-mail.');
+      setFeito(r.mensagem || 'Inscrição confirmada. O link de acesso à aula chega neste e-mail antes do início.');
     } catch (err) {
       setErro(
         err instanceof ApiErro && err.status !== 0 && err.status !== 404

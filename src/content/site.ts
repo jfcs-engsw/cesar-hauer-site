@@ -49,8 +49,9 @@ export const AULA_ABERTA = {
   dataConfirmada: false,
   // Chave do menu: desligada até a aprovação da página; até lá, só o link direto (/#/aula-aberta).
   noMenu: false,
-  // Chave do envio: desligada até a API ter o POST /api/inscricoes (descrito no PR da issue #42). Desligada, o
-  // formulário aparece, mas o botão fica inativo com o aviso de que as inscrições abrem em breve.
+  // Chave do envio: desligada até a publicação da API com o POST /api/inscricoes (FSEB-SW/chd-plataforma-api#46) e
+  // INSCRICOES_EVENTOS com este evento. Desligada, o formulário aparece, mas o botão fica inativo com o aviso de que as
+  // inscrições abrem em breve.
   inscricaoLigada: false,
 };
 
